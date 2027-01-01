@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lumen Gallery</title>
+  <meta name="description" content="A photo gallery of nature, architecture and flowers.">
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#gallery">Skip to gallery</a>
+
+  <header class="nav">
+    <a class="logo" href="#top">Lumen</a>
+    <nav aria-label="Main">
+      <a href="#gallery">Gallery</a>
+      <a href="#about">About</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="intro">
+        <h1>Under open skies</h1>
+        <p>Photographs of trees, flowers, buildings and the last light over water.</p>
+        <a class="cta" href="#gallery">View the work</a>
+      </div>
+      <img src="images/red-sun.jpg" alt="Red sun setting over water, framed by dark branches">
+    </section>
+
+    <section id="gallery" aria-label="Photo gallery">
+      <div class="filters" role="group" aria-label="Filter by category">
+        <button type="button" data-filter="all" aria-pressed="true">All images</button>
+        <button type="button" data-filter="nature" aria-pressed="false">Nature</button>
+        <button type="button" data-filter="architecture" aria-pressed="false">Architecture</button>
+        <button type="button" data-filter="flowers" aria-pressed="false">Flowers</button>
+      </div>
+      <p id="status" class="sr-only" aria-live="polite"></p>
+      <ul id="grid" class="grid mosaic"></ul>
+      <noscript><p>Please enable JavaScript to view the gallery.</p></noscript>
+    </section>
+  </main>
+
+  <footer id="about">
+    <h2>About Lumen</h2>
+    <p>A photography portfolio about light, trees and quiet places.</p>
+  </footer>
+
+  <dialog id="lightbox" aria-label="Enlarged image">
+    <button type="button" class="control close" aria-label="Close">&times;</button>
+    <button type="button" class="control prev" aria-label="Previous image">&#8249;</button>
+    <figure>
+      <img id="lb-image" alt="">
+      <figcaption aria-live="polite">
+        <strong id="lb-title"></strong>
+        <span id="lb-text"></span>
+        <small id="lb-count"></small>
+      </figcaption>
+    </figure>
+    <button type="button" class="control next" aria-label="Next image">&#8250;</button>
+  </dialog>
+</body>
+</html>
