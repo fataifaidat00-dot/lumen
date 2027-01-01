@@ -2,30 +2,30 @@
 
 /* ---------- Data: [local path or Unsplash photo ID, category, title, description, alt text] ---------- */
 const photos = [
-  ['images/forest-window.jpg', 'nature', 'Window of sky', 'Treetops framing a pale morning sky.', 'Sky seen through a ring of green treetops'],
-  ['images/red-sun.jpg', 'nature', 'Red sun', 'The sun sinking behind distant hills.', 'Red sunset over water behind silhouetted leaves'],
-  ['images/amber-trunks.jpg', 'nature', 'Amber trunks', 'Dark trunks rising into orange leaves.', 'Tall black trunks under an orange canopy'],
-  ['images/golden-shore.jpg', 'nature', 'Golden shore', 'Rays spilling over the ridge at dusk.', 'Sunset over mountains and rippling water'],
-  ['images/colour-lattice.jpg', 'nature', 'Colour lattice', 'Branches drawn across a bright blue sky.', 'Autumn branches against a blue sky'],
-  ['images/blue-canopy.jpg', 'nature', 'Summer blue', 'Fresh leaves and drifting clouds.', 'Green treetops against a vivid blue sky'],
-  ['images/through-branches.jpg', 'nature', 'Through the branches', 'A small sun caught in fine twigs.', 'Sunset behind hanging bare branches by a lake'],
-  ['images/autumn-crown.jpg', 'nature', 'Autumn crown', 'Looking up into a blaze of leaves.', 'Orange and yellow maple leaves seen from below'],
-  ['images/evening-trees.jpg', 'nature', 'Evening trees', 'Low light warming the highest leaves.', 'Tall trees lit by evening sun against blue sky'],
-  ['images/gilded-theatre.jpg', 'architecture', 'Gilded theatre', 'Carved balconies glowing in warm light.', 'Ornate baroque theatre interior'],
-  ['images/marble-columns.jpg', 'architecture', 'Marble columns', 'Fluted stone reaching to a carved ceiling.', 'Tall marble columns seen from below'],
-  ['images/curved-towers.jpg', 'architecture', 'Curved towers', 'Black and white waves of glass and steel.', 'Curving towers framing a white sky'],
-  ['images/rose-hydrangea.jpg', 'flowers', 'Blush bouquet', 'Roses and hydrangeas in soft pink.', 'Pink and white roses and hydrangeas'],
-  ['images/pale-hydrangea.jpg', 'flowers', 'Pale hydrangea', 'Clusters of petals touched with pink.', 'Pale pink hydrangea blooms'],
-  ['images/blossom-sky.jpg', 'flowers', 'Spring blossom', 'Pink blooms against a quiet grey sky.', 'Pink blossom branches against the sky'],
-  ['images/pastel-mix.jpg', 'flowers', 'Pastel mix', 'Pink, blue and lilac side by side.', 'Pastel flowers with cotton bolls'],
-  ['images/falling-roses.jpg', 'flowers', 'Falling roses', 'Blooms drifting across a blue sky.', 'Peach and pink roses in mid air'],
-  ['images/floating-peonies.jpg', 'flowers', 'Floating peonies', 'A bouquet suspended among clouds.', 'Bouquet of peonies against a blue sky'],
-  ['images/violet-pink.jpg', 'flowers', 'Violet and rose', 'A dense arrangement of rich colour.', 'Pink roses with purple flowers'],
-  ['images/flower-wall.jpg', 'flowers', 'Flower wall', 'A riot of colour from edge to edge.', 'Wall covered in colourful flowers'],
-  ['images/all-purple.jpg', 'flowers', 'Purple study', 'Many blooms in a single hue.', 'Collage of purple flowers']
+  ['forest-window.jpg', 'nature', 'Window of sky', 'Treetops framing a pale morning sky.', 'Sky seen through a ring of green treetops'],
+  ['red-sun.jpg', 'nature', 'Red sun', 'The sun sinking behind distant hills.', 'Red sunset over water behind silhouetted leaves'],
+  ['amber-trunks.jpg', 'nature', 'Amber trunks', 'Dark trunks rising into orange leaves.', 'Tall black trunks under an orange canopy'],
+  ['golden-shore.jpg', 'nature', 'Golden shore', 'Rays spilling over the ridge at dusk.', 'Sunset over mountains and rippling water'],
+  ['colour-lattice.jpg', 'nature', 'Colour lattice', 'Branches drawn across a bright blue sky.', 'Autumn branches against a blue sky'],
+  ['blue-canopy.jpg', 'nature', 'Summer blue', 'Fresh leaves and drifting clouds.', 'Green treetops against a vivid blue sky'],
+  ['through-branches.jpg', 'nature', 'Through the branches', 'A small sun caught in fine twigs.', 'Sunset behind hanging bare branches by a lake'],
+  ['autumn-crown.jpg', 'nature', 'Autumn crown', 'Looking up into a blaze of leaves.', 'Orange and yellow maple leaves seen from below'],
+  ['evening-trees.jpg', 'nature', 'Evening trees', 'Low light warming the highest leaves.', 'Tall trees lit by evening sun against blue sky'],
+  ['gilded-theatre.jpg', 'architecture', 'Gilded theatre', 'Carved balconies glowing in warm light.', 'Ornate baroque theatre interior'],
+  ['marble-columns.jpg', 'architecture', 'Marble columns', 'Fluted stone reaching to a carved ceiling.', 'Tall marble columns seen from below'],
+  ['curved-towers.jpg', 'architecture', 'Curved towers', 'Black and white waves of glass and steel.', 'Curving towers framing a white sky'],
+  ['rose-hydrangea.jpg', 'flowers', 'Blush bouquet', 'Roses and hydrangeas in soft pink.', 'Pink and white roses and hydrangeas'],
+  ['pale-hydrangea.jpg', 'flowers', 'Pale hydrangea', 'Clusters of petals touched with pink.', 'Pale pink hydrangea blooms'],
+  ['blossom-sky.jpg', 'flowers', 'Spring blossom', 'Pink blooms against a quiet grey sky.', 'Pink blossom branches against the sky'],
+  ['pastel-mix.jpg', 'flowers', 'Pastel mix', 'Pink, blue and lilac side by side.', 'Pastel flowers with cotton bolls'],
+  ['falling-roses.jpg', 'flowers', 'Falling roses', 'Blooms drifting across a blue sky.', 'Peach and pink roses in mid air'],
+  ['floating-peonies.jpg', 'flowers', 'Floating peonies', 'A bouquet suspended among clouds.', 'Bouquet of peonies against a blue sky'],
+  ['violet-pink.jpg', 'flowers', 'Violet and rose', 'A dense arrangement of rich colour.', 'Pink roses with purple flowers'],
+  ['flower-wall.jpg', 'flowers', 'Flower wall', 'A riot of colour from edge to edge.', 'Wall covered in colourful flowers'],
+  ['all-purple.jpg', 'flowers', 'Purple study', 'Many blooms in a single hue.', 'Collage of purple flowers']
 ].map(([id, category, title, text, alt]) => ({ id, category, title, text, alt }));
 
-const url = (id, width) => id.startsWith('images/') || id.startsWith('data:') ? id : `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${width}&q=80`;
+const url = (id, width) => id.startsWith('data:') ? id : `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${width}&q=80`;
 
 /* Shown if a remote image cannot load */
 const fallback = 'data:image/svg+xml,' + encodeURIComponent(
