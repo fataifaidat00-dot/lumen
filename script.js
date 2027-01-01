@@ -25,7 +25,7 @@ const photos = [
   ['all-purple.jpg', 'flowers', 'Purple study', 'Many blooms in a single hue.', 'Collage of purple flowers']
 ].map(([id, category, title, text, alt]) => ({ id, category, title, text, alt }));
 
-const url = (id, width) => id.startsWith('data:') ? id : `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${width}&q=80`;
+const url = (id, width) => id.startsWith('data:') || id.endsWith('.jpg') ? id : `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${width}&q=80`;
 
 /* Shown if a remote image cannot load */
 const fallback = 'data:image/svg+xml,' + encodeURIComponent(
